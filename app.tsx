@@ -63,12 +63,18 @@ export function get(app, context) {
       </div>
     )
 
-  // Stale at the Stale after setting (hours): the mug is empty and the text red.
-  // Fresh for the first half hour, still good to half of that.
-  const staleH = Math.max(1, Number(app.state.staleHours) || 8)
+  // Stage ends, in hours, from the scene's settings: no rebuild to change them.
+  const setting = (name: string, fallback: number) => {
+    const value = Number(app.state[name])
+    return Number.isFinite(value) && value > 0 ? value : fallback
+  }
+  const freshH = setting('freshMinutes', 30) / 60
+  const goodH = setting('goodHours', 4)
+  const staleH = setting('staleHours', 8)
+  const sadH = setting('sadHours', 12)
   const stages: [number, string, string][] = [
-    [0.5, 'Fresh pot', '#f5b971'],
-    [staleH / 2, 'Still good', '#e0a15e'],
+    [freshH, 'Fresh pot', '#f5b971'],
+    [goodH, 'Still good', '#e0a15e'],
     [staleH, 'Getting stale', '#c9824a'],
     [Infinity, 'Brew a new pot', '#e5675a'],
   ]
@@ -76,8 +82,8 @@ export function get(app, context) {
   const hours = (now - at) / 3600000
   const [, label, accent] = stages.find(([upTo]) => hours < upTo)!
   const level = Math.max(0.06, 1 - hours / staleH)
-  const fresh = hours < 0.5
-  const sad = hours >= 12
+  const fresh = hours < freshH
+  const sad = hours >= sadH
 
   // Two eyes and a frown: the top half of a ring, clipped by a box half its height.
   const ink = 'bg-[#4a2c1a]'
