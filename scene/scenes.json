@@ -72,31 +72,31 @@
       },
       {
         "name": "freshMinutes",
-        "label": "Fresh for (minutes)",
+        "label": "Still good after (minutes)",
         "type": "string",
         "value": "30",
         "placeholder": "30",
-        "hint": "\"Fresh pot\", with steam over the mug, up to this age.",
+        "hint": "\"Fresh pot\", with steam over the mug, until this age; then \"Still good\".",
         "access": "public",
         "persist": "disk"
       },
       {
         "name": "goodHours",
-        "label": "Still good for (hours)",
+        "label": "Getting stale after (hours)",
         "type": "string",
         "value": "4",
         "placeholder": "4",
-        "hint": "\"Still good\" up to this age.",
+        "hint": "\"Getting stale\" from this age.",
         "access": "public",
         "persist": "disk"
       },
       {
         "name": "staleHours",
-        "label": "Stale after (hours)",
+        "label": "Brew a new pot after (hours)",
         "type": "string",
         "value": "8",
         "placeholder": "8",
-        "hint": "\"Getting stale\" up to this age, then \"Brew a new pot\". The mug is empty at this age.",
+        "hint": "\"Brew a new pot\" from this age. The mug drains until then and is empty from here.",
         "access": "public",
         "persist": "disk"
       },

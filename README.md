@@ -49,14 +49,14 @@ Or import `ha-coffee.zip` directly.
 
 ## Settings
 
-Set these on the scene in FrameOS. Each stage time is the age at which that stage ends; keep them in increasing order.
+Set these on the scene in FrameOS. The pot starts as "Fresh pot", and each time setting is the age a later stage starts; keep them in increasing order.
 
 | Setting | Default | What it does |
 | --- | --- | --- |
 | Entity | `input_datetime.coffee_brewed_at` | The helper holding the brew time |
-| Fresh for (minutes) | 30 | "Fresh pot", with steam over the mug |
-| Still good for (hours) | 4 | "Still good" |
-| Stale after (hours) | 8 | "Getting stale", then "Brew a new pot"; the mug is empty at this age |
+| Still good after (minutes) | 30 | Ends "Fresh pot" and the steam over the mug |
+| Getting stale after (hours) | 4 | Starts "Getting stale" |
+| Brew a new pot after (hours) | 8 | Starts "Brew a new pot"; the mug is empty from here |
 | Sad face after (hours) | 12 | The mug frowns |
 
 The brew time is shown in Home Assistant's timezone, whatever the frame's clock is set to.
