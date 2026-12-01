@@ -77,6 +77,19 @@ export function get(app, context) {
   const [, label, accent] = stages.find(([upTo]) => hours < upTo)!
   const level = Math.max(0.06, 1 - hours / staleH)
   const fresh = hours < 0.5
+  const sad = hours >= 12
+
+  // Two eyes and a frown: the top half of a ring, clipped by a box half its height.
+  const ink = 'bg-[#4a2c1a]'
+  const eye = <div className={`w-[${p(2.4)}px] h-[${p(2.4)}px] rounded-full ${ink}`} />
+  const face = (
+    <div className={`flex flex-col items-center gap-[${p(1.8)}px]`}>
+      <div className={`flex flex-row gap-[${p(7)}px]`}>{eye}{eye}</div>
+      <div className={`w-[${p(11)}px] h-[${p(3.5)}px] overflow-hidden`}>
+        <div className={`w-[${p(11)}px] h-[${p(11)}px] rounded-full border-[${p(1.4)}px] border-[#4a2c1a]`} />
+      </div>
+    </div>
+  )
 
   // The mug: steam (when fresh), a cup whose coffee drains with age, a handle, a saucer.
   const cupW = p(stack ? 30 : 44)
@@ -89,6 +102,7 @@ export function get(app, context) {
       </div>
       <div className="flex flex-row items-center">
         <div className={`flex flex-col justify-end w-[${cupW}px] h-[${cupH}px] p-[${wall}px] rounded-b-[${p(7)}px] rounded-t-[${p(1.5)}px] bg-[#e9ded3]`}>
+          <div className="flex-1 flex items-center justify-center">{sad ? face : null}</div>
           <div className={`w-full h-[${Math.round((cupH - 2 * wall) * level)}px] rounded-b-[${p(5.5)}px] rounded-t-[${p(0.6)}px] bg-[#4a2c1a]`} />
         </div>
         <div className={`w-[${p(8)}px] h-[${p(14)}px] rounded-r-full border-[${p(2.4)}px] border-[#e9ded3]`} />
