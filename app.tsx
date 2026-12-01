@@ -126,8 +126,15 @@ export function get(app, context) {
     </div>
   )
 
+  // Pixel shift: the layout moves to one of nine spots, a new one each minute,
+  // so no pixel shows the same thing all day.
+  const spot = Math.floor(now / 60000) % 9
+  const dx = ((spot % 3) - 1) * p(1.5)
+  const dy = (Math.floor(spot / 3) - 1) * p(1.5)
+  const pad = p(4)
+
   return (
-    <div className={`flex ${stack ? 'flex-col' : 'flex-row'} w-full h-full items-center justify-center gap-[${p(stack ? 4 : 8)}px] p-[${p(4)}px] bg-[#1a120d] overflow-hidden`}>
+    <div className={`flex ${stack ? 'flex-col' : 'flex-row'} w-full h-full items-center justify-center gap-[${p(stack ? 4 : 8)}px] pl-[${pad + dx}px] pr-[${pad - dx}px] pt-[${pad + dy}px] pb-[${pad - dy}px] bg-[#1a120d] overflow-hidden`}>
       {mug}
       {words}
     </div>
