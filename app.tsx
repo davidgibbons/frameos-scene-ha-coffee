@@ -5,7 +5,7 @@
 // Entity setting, an input_datetime) with the account's Home Assistant
 // settings, and draws a mug that empties as the pot goes stale.
 
-function brewedAt(entity: string): { at?: number; error?: string } {
+function brewedAt(entity: string): { at?: number; time?: string; error?: string } {
   const url = String(frameos.getSetting('homeAssistant', 'url') || '').trim().replace(/\/+$/, '')
   const token = String(frameos.getSetting('homeAssistant', 'accessToken') || '').trim()
   if (!url || !token) return { error: 'Set the Home Assistant URL and access token in FrameOS: Settings, Home Assistant.' }
@@ -18,9 +18,13 @@ function brewedAt(entity: string): { at?: number; error?: string } {
   if (reply.status === 404) return { error: `${entity} is not in Home Assistant.` }
   if (reply.status !== 200) return { error: `Could not reach Home Assistant: ${reply.error || `HTTP ${reply.status}`}` }
   try {
-    const a = JSON.parse(reply.body).attributes || {}
-    // input_datetime carries epoch seconds; its state string has no timezone.
-    return typeof a.timestamp === 'number' ? { at: a.timestamp * 1000 } : { error: `${entity} has no date and time.` }
+    const entityState = JSON.parse(reply.body)
+    const a = entityState.attributes || {}
+    // The age comes from the epoch timestamp; the clock time from the state
+    // string ("2026-12-01 07:42:00"), which is in Home Assistant's timezone, not the frame's.
+    return typeof a.timestamp === 'number'
+      ? { at: a.timestamp * 1000, time: String(entityState.state || '').slice(11, 16) }
+      : { error: `${entity} has no date and time.` }
   } catch (e) {
     return { error: 'Home Assistant sent something that is not JSON.' }
   }
@@ -34,9 +38,10 @@ const ageText = (ms: number) => {
   return `${Math.floor(min / 1440)} days`
 }
 
-const clock = (at: number) => {
-  const d = new Date(at)
-  return `${d.getHours() % 12 || 12}:${String(d.getMinutes()).padStart(2, '0')} ${d.getHours() < 12 ? 'AM' : 'PM'}`
+// "07:42" or "19:05" to "7:42 AM" or "7:05 PM".
+const clock = (hhmm: string) => {
+  const [h, m] = hhmm.split(':').map(Number)
+  return Number.isFinite(h) && Number.isFinite(m) ? `${h % 12 || 12}:${String(m).padStart(2, '0')} ${h < 12 ? 'AM' : 'PM'}` : ''
 }
 
 export function get(app, context) {
@@ -50,7 +55,7 @@ export function get(app, context) {
   const p = (n: number) => Math.round(n * u)
 
   const entity = String(app.state.entity || 'input_datetime.coffee_brewed_at').trim()
-  const { at, error } = brewedAt(entity)
+  const { at, time, error } = brewedAt(entity)
   if (!at)
     return (
       <div className={`flex w-full h-full items-center justify-center text-center p-[${p(8)}px] bg-[#1a120d] text-[#c9b8a8] text-[${p(5)}px]`}>
@@ -96,7 +101,7 @@ export function get(app, context) {
     <div className={`flex flex-col ${stack ? 'items-center' : 'items-start'} gap-[${p(1)}px]`}>
       <span className={`text-[${p(4.5)}px] tracking-widest uppercase text-[#a08a78] whitespace-nowrap`}>Coffee brewed</span>
       <span className={`text-[${p(stack ? 16 : 20)}px] font-bold leading-none whitespace-nowrap text-[${accent}]`}>{ageText(now - at)}</span>
-      <span className={`text-[${p(4.5)}px] text-[#c9b8a8] whitespace-nowrap`}>{hours < 1 / 60 ? `at ${clock(at)}` : `ago · at ${clock(at)}`}</span>
+      <span className={`text-[${p(4.5)}px] text-[#c9b8a8] whitespace-nowrap`}>{`${hours < 1 / 60 ? "" : "ago · "}at ${clock(time || "")}`}</span>
       <span className={`mt-[${p(2)}px] px-[${p(3.5)}px] py-[${p(1)}px] rounded-full text-[${p(4.5)}px] font-bold whitespace-nowrap bg-[${accent}] text-[#1a120d]`}>{label}</span>
     </div>
   )
