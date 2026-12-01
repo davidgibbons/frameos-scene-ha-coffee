@@ -140,3 +140,11 @@ export function get(app, context) {
     </div>
   )
 }
+
+// The frame schedule cannot send turnOff / turnOn itself, but it can send a
+// scene's own events, so the scene passes these two on.
+export function onEvent(app, context) {
+  if (context.event === 'screenOff') frameos.dispatch('turnOff')
+  else if (context.event === 'screenOn') frameos.dispatch('turnOn')
+  return false
+}

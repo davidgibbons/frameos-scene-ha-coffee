@@ -61,7 +61,9 @@ Set these on the scene in FrameOS. The pot starts as "Fresh pot", and each time 
 
 The brew time is shown in Home Assistant's timezone, whatever the frame's clock is set to.
 
-On a backlit LCD, the layout shifts a few pixels each minute. To turn the screen off at night, add `turnOff` and `turnOn` entries to the frame's schedule in FrameOS, after setting the frame's timezone.
+On a backlit LCD, the layout shifts a few pixels each minute.
+
+To turn the screen off at night, set the frame's timezone, then in the frame's **Schedule** add the scene's **screenOff** event at bedtime and **screenOn** in the morning. They only work while this scene is the one showing. A frame's button that toggles the screen still turns it on in between.
 
 ## Build
 

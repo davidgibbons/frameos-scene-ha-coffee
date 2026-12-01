@@ -13,6 +13,9 @@
   "settings": [
     "homeAssistant"
   ],
-  "events": [],
+  "events": [
+    "screenOff",
+    "screenOn"
+  ],
   "permissions": []
 }
