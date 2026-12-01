@@ -1,0 +1,10 @@
+{
+  "name": "Home Assistant Coffee",
+  "description": "",
+  "config": null,
+  "image": "./image.jpg",
+  "imageWidth": 480,
+  "imageHeight": 480,
+  "scenes": "./scenes.json",
+  "frameosVersion": "2026.11.15"
+}
