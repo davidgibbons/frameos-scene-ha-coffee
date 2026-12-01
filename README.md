@@ -16,4 +16,4 @@ Or import `ha-coffee.zip` directly.
 
 ## Build
 
-Edit `app.tsx` or `config.json`, then run `python3 build.py` and commit the rebuilt `ha-coffee.zip`. The scene's settings (`Entity`, `Stale after (hours)`) live in `scene/scenes.json`.
+Edit `app.tsx` or `config.json`, then run `python3 build.py` and commit the rebuilt `ha-coffee.zip`. The scene's settings (the entity and the stage times) live in `scene/scenes.json`; changing their values in FrameOS needs no rebuild.
